@@ -29,9 +29,11 @@ jobs:
           pip install pytest pytest-django
 
       - name: Run database migrations
+        working-directory: "EventBooking"
         run: python manage.py migrate
 
       - name: Run tests
+        working-directory: "EventBooking"
         env:
           SECRET_KEY: "django-ci-test-secret-key"
         run: pytest -v
