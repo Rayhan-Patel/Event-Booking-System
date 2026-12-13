@@ -15,6 +15,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+        env:
+          SECRET_KEY: "django-ci-test-secret-key"
+        
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -34,6 +37,5 @@ jobs:
 
       - name: Run tests
         working-directory: "EventBooking"
-        env:
-          SECRET_KEY: "django-ci-test-secret-key"
+        
         run: pytest -v
