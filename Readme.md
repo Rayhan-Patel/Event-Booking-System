@@ -276,7 +276,7 @@ When cancellation succeeds:
 
 ## Screenshots
 
-Add screenshots of your actual application in the `screenshots/` directory.
+Screenshot application in the `screenshots/` directory.
 
 ### Home Page
 
@@ -382,25 +382,16 @@ However, I treated AI-generated suggestions as assistance rather than blindly ac
 
 Using AI improved my development workflow while helping me strengthen my understanding of full-stack application development.
 
-### AI Conversation History
-
-The original AI conversation exports used during this assessment are maintained in the `prompts/` directory.
-
-These files are included to provide transparency about how AI tools were used throughout the development process.
-
 ## Future Improvements
 
 - Payment gateway integration.
 - Automated refund processing.
 - Email notifications for successful bookings and cancellations.
-- Admin booking management.
 - Event reviews and ratings.
-- Advanced event search and filtering.
-- Deployment to a cloud hosting platform.
 
 ## Author
 
-**Your Name**
+[**Rayhan Patel**](https://chatgpt.com/share/6b1eedfb-3810-83ee-80f0-dbeecd6e0f4c)
 
 
 ---
