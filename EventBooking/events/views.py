@@ -12,11 +12,13 @@ from .models import Event
 from .serializer import AddSeatsSerializer, EventSerializer
 from .permissions import IsAdminOrReadOnly
 from . import service
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 
 
 class EventView(APIView):
 
     permission_classes = [IsAdminOrReadOnly]
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
     action = None
     throttle_scope = 'event_get'
 
@@ -70,9 +72,9 @@ class EventView(APIView):
             data=EventSerializer(event).data,
             status_code=status.HTTP_201_CREATED
         )
-
-    # PUT: Update an event
-    def put(self, request, event_id):
+    
+    # PATCH: Partially update an event
+    def patch(self, request, event_id):
 
         event = Event.objects.filter(
             id=event_id,
@@ -91,6 +93,7 @@ class EventView(APIView):
             data=request.data,
             partial=True
         )
+
         serializer.is_valid(raise_exception=True)
 
         updated_event = service.update_event(
@@ -102,6 +105,7 @@ class EventView(APIView):
             message="Event updated successfully.",
             data=EventSerializer(updated_event).data
         )
+
 
     # DELETE: Delete an event
     def delete(self, request, event_id):

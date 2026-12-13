@@ -47,6 +47,12 @@ class Event(models.Model):
         validators=[MinValueValidator(0)]
     )
 
+    event_image = models.ImageField(
+    upload_to="events/",
+    null=True,
+    blank=True
+)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)

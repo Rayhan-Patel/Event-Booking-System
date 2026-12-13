@@ -14,6 +14,7 @@ class EventSerializer(serializers.ModelSerializer):
             "id",
             "event_code",
             "name",
+            "event_image",
             "venue",
             "category",
             "event_date",
