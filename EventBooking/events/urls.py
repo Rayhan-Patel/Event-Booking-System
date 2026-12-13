@@ -4,12 +4,12 @@ from .views import EventView
 
 urlpatterns = [
     path(
-        "events",
+        "events/",
         EventView.as_view(),
         name="events"
     ),
     path(
-        "events/search",
+        "events/search/",
         EventView.as_view(action="search"),
         name="event-search"
     ),

@@ -1,0 +1,115 @@
+
+.categories-section,
+.events-section {
+  padding: 65px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.section-label {
+  color: #7454e8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin-top: 10px;
+  color: #222;
+}
+
+.section-heading p {
+  margin-top: 10px;
+  color: #777;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.category-btn {
+  padding: 12px 24px;
+  border: 1px solid #e6e2f2;
+  border-radius: 30px;
+  background: white;
+  color: #555;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: #7454e8;
+  color: white;
+  border-color: #7454e8;
+}
+
+.events-section {
+  background: #faf9fd;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.no-events {
+  color: #777;
+  padding: 30px 0;
+}
+
+@media (max-width: 1000px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .categories-section,
+  .events-section {
+    padding: 45px 5%;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+}
+
+
+.status-message {
+    text-align: center;
+    padding: 45px 20px;
+    color: #777;
+    font-size: 16px;
+  }
+  
+  .error-message {
+    text-align: center;
+    padding: 35px;
+    color: #dc2626;
+  }
+  
+  .error-message button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #7454e8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  

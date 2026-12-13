@@ -42,6 +42,7 @@ def update_event(event_id, validated_data):
         "venue",
         "category",
         "event_date",
+        "event_image",
         "ticket_price",
     ]
 

@@ -45,11 +45,8 @@ class BookingView(APIView):
             data=BookingSerializer(bookings, many=True).data
         )
 
-    # Create booking or cancel booking
-    def post(self, request, event_id=None, booking_id=None):
-
-        if self.action == "cancel":
-            return self.cancel(request, booking_id)
+    # Create booking
+    def post(self, request, event_id=None):
 
         serializer = CreateBookingSerializer(data=request.data)
 
@@ -87,7 +84,19 @@ class BookingView(APIView):
             status_code=status.HTTP_201_CREATED
         )
 
-    # Cancel booking
+    # Cancel booking using PATCH
+    def patch(self, request, booking_id=None):
+
+        if self.action == "cancel":
+            return self.cancel(request, booking_id)
+
+        return api_response(
+            message="Invalid operation.",
+            data=None,
+            status_code=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Cancel booking service handler
     def cancel(self, request, booking_id):
 
         try:

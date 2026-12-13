@@ -1,0 +1,387 @@
+
+.event-details-page {
+    min-height: 85vh;
+    background: #f8f7fc;
+    padding: 60px 8%;
+  }
+  
+  .event-details-container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+  }
+  
+  .event-details-image {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background: #eee9ff;
+  }
+  
+  .event-details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .details-image-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+  }
+  
+  .event-details-content {
+    padding: 35px 40px;
+  }
+  
+  .details-category {
+    display: inline-block;
+    background: #f0ebff;
+    color: #7454e8;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  
+  .event-details-content h1 {
+    font-size: 34px;
+    color: #222;
+    margin: 18px 0;
+  }
+  
+  .details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #666;
+    margin: 25px 0;
+  }
+  
+  .details-booking {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 25px;
+  }
+  
+  .details-booking span {
+    color: #777;
+    font-size: 14px;
+  }
+  
+  .details-booking h2 {
+    color: #7454e8;
+    font-size: 28px;
+    margin-top: 5px;
+  }
+  
+  .details-book-btn {
+    background: #7454e8;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .details-book-btn:hover:not(:disabled) {
+    background: #6040d0;
+  }
+  
+  .details-book-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+  
+  .event-loading,
+  .event-error {
+    text-align: center;
+    padding: 100px 20px;
+    color: #555;
+  }
+  
+  .event-error button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #7454e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  @media (max-width: 600px) {
+    .event-details-page {
+      padding: 25px 15px;
+    }
+  
+    .event-details-image {
+      height: 240px;
+    }
+  
+    .event-details-content {
+      padding: 25px 20px;
+    }
+  
+    .event-details-content h1 {
+      font-size: 26px;
+    }
+  
+    .details-booking {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+  
+    .details-book-btn {
+      width: 100%;
+    }
+  }
+  
+
+
+.ticket-quantity {
+    margin: 20px 0;
+  }
+  
+  .ticket-quantity label {
+    display: block;
+    margin-bottom: 9px;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .ticket-quantity input {
+    width: 120px;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+  }
+  
+  .ticket-quantity input:focus {
+    border-color: #7454e8;
+  }
+  
+  .total-price {
+    margin-top: 18px;
+  }
+  
+  .total-price span {
+    color: #777;
+    font-size: 14px;
+  }
+  
+  .total-price h3 {
+    color: #7454e8;
+    font-size: 23px;
+    margin-top: 5px;
+  }
+  
+  .booking-error {
+    color: #dc3545;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+  
+  .details-book-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+
+/* Booking Review Modal */
+
+.booking-review-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 15, 35, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10000;
+  }
+  
+  .booking-review-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    animation: reviewModalAppear 0.2s ease;
+  }
+  
+  @keyframes reviewModalAppear {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .review-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  
+  .review-label {
+    color: #7454e8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  
+  .review-modal-header h2 {
+    color: #252238;
+    font-size: 24px;
+    margin-top: 8px;
+  }
+  
+  .review-close-btn {
+    border: none;
+    background: #f3f1f8;
+    color: #555;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+  }
+  
+  .review-subtitle {
+    color: #777;
+    font-size: 14px;
+    margin: 12px 0 22px;
+    line-height: 1.5;
+  }
+  
+  .review-event-name {
+    color: #7454e8;
+    background: #f5f2ff;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  
+  .review-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .review-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    color: #777;
+    font-size: 14px;
+  }
+  
+  .review-row strong {
+    color: #292638;
+    text-align: right;
+  }
+  
+  .review-total {
+    border-top: 1px solid #e9e5f2;
+    padding-top: 17px;
+    margin-top: 5px;
+    color: #252238;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  .review-total strong {
+    color: #7454e8;
+    font-size: 20px;
+  }
+  
+  .review-note {
+    background: #fff8ed;
+    color: #916322;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 20px;
+  }
+  
+  .review-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  
+  .review-back-btn,
+  .review-confirm-btn {
+    flex: 1;
+    padding: 13px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .review-back-btn {
+    background: white;
+    color: #555;
+    border: 1px solid #ccc;
+  }
+  
+  .review-confirm-btn {
+    background: #7454e8;
+    color: white;
+    border: none;
+  }
+  
+  .review-confirm-btn:hover {
+    background: #6040d0;
+  }
+  
+  .review-actions button:disabled,
+  .review-close-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 480px) {
+    .booking-review-modal {
+      padding: 22px;
+    }
+  
+    .review-modal-header h2 {
+      font-size: 21px;
+    }
+  
+    .review-actions {
+      flex-direction: column;
+    }
+  }
+  

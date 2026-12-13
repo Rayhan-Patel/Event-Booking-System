@@ -15,14 +15,14 @@ urlpatterns = [
 
     # Get logged-in user's bookings
     path(
-        "bookings/me",
+        "bookings/me/",
         BookingView.as_view(),
         name="my-bookings"
     ),
 
     # Cancel booking
     path(
-        "bookings/<int:booking_id>/cancel",
+        "bookings/<int:booking_id>/cancel/",
         BookingView.as_view(action="cancel"),
         name="cancel-booking"
     ),
