@@ -15,6 +15,7 @@ class RegisterView(APIView):
         serializer = RegisterSerializer(
             data=request.data
         )
+        serializer.is_valid(raise_exception=True)
         user = serializer.save()
 
         return api_response(
