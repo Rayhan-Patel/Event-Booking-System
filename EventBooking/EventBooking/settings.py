@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'accounts',
     'common',
     'events',
+    'bookings',
 ]
 
 MIDDLEWARE = [
@@ -164,7 +165,13 @@ REST_FRAMEWORK = {
         'user': '500/hour',
         'login': '5/minute',
         'register': '3/minute',
-         "event_get": "600/hour"
+        "event_get": "120/min",
+        "booking_read": "60/min",
+        "booking_create": "5/min",
+        "booking_cancel": "5/min",
+        "event_admin": "20/min",
+        "event_seats": "10/min",
+        
     },
 
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
