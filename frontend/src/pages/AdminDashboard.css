@@ -6,7 +6,9 @@
   min-height: calc(100vh - 70px);
   background: #f7f7fb;
 }
-
+.admin-dashboard{
+  padding: 50px;
+}
 /* Sidebar */
 
 .admin-sidebar {

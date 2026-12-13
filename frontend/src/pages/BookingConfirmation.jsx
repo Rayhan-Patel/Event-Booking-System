@@ -114,7 +114,7 @@ function BookingConfirmation() {
             </button>
 
             <button
-              className="confirmation-bookings-btn"
+              className="view-booking-btn"
               onClick={() => navigate('/my-bookings')}
             >
               View My Bookings
