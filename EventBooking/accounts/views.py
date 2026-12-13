@@ -1,6 +1,7 @@
 from rest_framework.views import APIView, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from common.response import api_response
 from .serializer import LoginSerializer, LogoutSerializer, RegisterSerializer,UserSerializer
 from .service import login_user, logout_user
 
@@ -14,21 +15,14 @@ class RegisterView(APIView):
         serializer = RegisterSerializer(
             data=request.data
         )
+        user = serializer.save()
 
-        if serializer.is_valid():
-
-            serializer.save()
-
-            return Response(
-                {
-                    'message': 'User registered successfully'
-                },
-                status=status.HTTP_201_CREATED
-            )
-
-        return Response(
-            serializer.errors,
-            status=status.HTTP_400_BAD_REQUEST
+        return api_response(
+            message="User registered successfully.",
+            data={
+                "user": UserSerializer(user).data
+            },
+            status_code=status.HTTP_201_CREATED
         )
 
 # Create your views here.
@@ -45,16 +39,21 @@ class LoginView(APIView):
         token = login_user(serializer.validated_data['email'], serializer.validated_data['password'])
 
         if token is None:
-            return Response({
-                'error': 'Invalid credentials.'
-            }, status=status.HTTP_401_UNAUTHORIZED)
+            return api_response(
+                message="Invalid credentials.",
+                data=None,
+                status_code=status.HTTP_401_UNAUTHORIZED
+            )
             
-        return Response(
-            {
-                'user': UserSerializer(token['user']),
-                'refresh': token['refresh'],
-                'access': token['access']
-            }, status=status.HTTP_200_OK)
+        return api_response(
+            message="Login successful.",
+            data={
+                "user": UserSerializer(token["user"]).data,
+                "refresh": token["refresh"],
+                "access": token["access"]
+            },
+            status_code=status.HTTP_200_OK
+        )
 
 
 class LogoutView(APIView):
@@ -72,13 +71,15 @@ class LogoutView(APIView):
                 serializer.validated_data['refresh']
             )
 
-            return Response(
-                {'message': 'Logout successful.'},
-                status=status.HTTP_200_OK
+            return api_response(
+                message="Logout successful.",
+                data=None,
+                status_code=status.HTTP_200_OK
             )
 
         except Exception:
-            return Response(
-                {'error': 'Invalid or expired refresh token.'},
-                status=status.HTTP_400_BAD_REQUEST
+            return api_response(
+                message="Invalid or expired refresh token.",
+                data=None,
+                status_code=status.HTTP_400_BAD_REQUEST
             )

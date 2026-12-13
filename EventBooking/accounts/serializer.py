@@ -66,7 +66,10 @@ class LogoutSerializer(serializers.Serializer):
         write_only=True
     )
 
-class UserSerializer(serializers.Serializer):
+class UserSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = User
-        field = [email]
+        fields = [
+            "full_name"
+        ]
