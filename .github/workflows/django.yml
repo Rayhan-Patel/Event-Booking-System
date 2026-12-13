@@ -10,14 +10,14 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    
+    env:
+        SECRET_KEY: "django-ci-test-secret-key"
+        
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-        env:
-          SECRET_KEY: "django-ci-test-secret-key"
-        
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
