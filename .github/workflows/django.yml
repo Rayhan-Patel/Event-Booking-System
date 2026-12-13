@@ -10,7 +10,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    
+    env:
+        SECRET_KEY: "django-ci-test-secret-key"
+        
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,15 +25,17 @@ jobs:
           cache: "pip"
 
       - name: Install dependencies
+        working-directory: "EventBooking"
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest pytest-django
 
       - name: Run database migrations
+        working-directory: "EventBooking"
         run: python manage.py migrate
 
       - name: Run tests
-        env:
-          SECRET_KEY: "django-ci-test-secret-key"
+        working-directory: "EventBooking"
+        
         run: pytest -v
