@@ -64,9 +64,11 @@ def another_user():
 # ==================================================
 
 @pytest.fixture
-def authenticated_client(api_client, user):
+def authenticated_client(user):
 
-    response = api_client.post(
+    client = APIClient()
+
+    response = client.post(
         reverse("login"),
         {
             "email": "user@gmail.com",
@@ -79,17 +81,19 @@ def authenticated_client(api_client, user):
 
     access_token = response.data["data"]["access"]
 
-    api_client.credentials(
+    client.credentials(
         HTTP_AUTHORIZATION=f"Bearer {access_token}"
     )
 
-    return api_client
+    return client
 
 
 @pytest.fixture
-def another_authenticated_client(api_client, another_user):
+def another_authenticated_client(another_user):
 
-    response = api_client.post(
+    client = APIClient()
+
+    response = client.post(
         reverse("login"),
         {
             "email": "another@gmail.com",
@@ -102,11 +106,11 @@ def another_authenticated_client(api_client, another_user):
 
     access_token = response.data["data"]["access"]
 
-    api_client.credentials(
+    client.credentials(
         HTTP_AUTHORIZATION=f"Bearer {access_token}"
     )
 
-    return api_client
+    return client
 
 
 # ==================================================
@@ -132,17 +136,24 @@ def event():
 # ==================================================
 
 @pytest.fixture
-def booking(user, event):
+def booking(authenticated_client, user, event):
 
-    return Booking.objects.create(
-        user=user,
-        event=event,
-        tickets=2,
-        total_price=Decimal("1000.00"),
-        status=Booking.Status.CONFIRMED,
+    response = authenticated_client.post(
+        reverse(
+            "create-booking",
+            kwargs={"event_id": event.id},
+        ),
+        {"tickets": 2},
+        format="json",
     )
 
+    assert response.status_code == 201
+    assert response.data["message"] == "Booking confirmed successfully."
 
+    return Booking.objects.get(
+        user=user,
+        event=event,
+    )
 # ==================================================
 # URL FIXTURES
 # ==================================================
@@ -423,7 +434,7 @@ def test_get_my_bookings_success(
 
     # Check API response
     assert response.status_code == 200
-    assert response.data["message"] == "Your Bookings retrieved successfully."
+    assert response.data["message"] == "Your bookings retrieved successfully."
 
     assert len(response.data["data"]) == 1
     assert response.data["data"][0]["id"] == booking.id
@@ -438,27 +449,47 @@ def test_get_my_bookings_success(
 
 def test_get_my_bookings_only_returns_own_bookings(
     authenticated_client,
+    another_authenticated_client,
     user,
     another_user,
     event,
-    my_bookings_url,
-):
+    my_bookings_url):
 
-    # Prepare initial database state
-    own_booking = Booking.objects.create(
+    # Create own booking through API
+    own_response = authenticated_client.post(
+        reverse(
+            "create-booking",
+            kwargs={"event_id": event.id},
+        ),
+        {"tickets": 2},
+        format="json",
+    )
+
+    assert own_response.status_code == 201
+
+    own_booking = Booking.objects.get(
         user=user,
         event=event,
-        tickets=2,
-        total_price=Decimal("1000.00"),
     )
 
-    other_booking = Booking.objects.create(
+    # Create another user's booking through API
+    other_response = another_authenticated_client.post(
+        reverse(
+            "create-booking",
+            kwargs={"event_id": event.id},
+        ),
+        {"tickets": 3},
+        format="json",
+    )
+
+    assert other_response.status_code == 201
+
+    other_booking = Booking.objects.get(
         user=another_user,
         event=event,
-        tickets=3,
-        total_price=Decimal("1500.00"),
     )
 
+    # Get current user's bookings
     response = authenticated_client.get(
         my_bookings_url,
     )
@@ -470,7 +501,6 @@ def test_get_my_bookings_only_returns_own_bookings(
 
     assert len(returned_bookings) == 1
     assert returned_bookings[0]["id"] == own_booking.id
-
     assert returned_bookings[0]["id"] != other_booking.id
 
     # Check database
@@ -485,6 +515,10 @@ def test_get_my_bookings_only_returns_own_bookings(
         id=other_booking.id,
         user=another_user,
     ).exists()
+
+    db_event = Event.objects.get(id=event.id)
+
+    assert db_event.available_seats == 95
 
 
 def test_get_my_bookings_when_empty(
@@ -580,7 +614,7 @@ def test_cancel_booking_unauthenticated(
     # Check event database state
     db_event = Event.objects.get(id=event.id)
 
-    assert db_event.available_seats == 100
+    assert db_event.available_seats == 98
 
 
 def test_cancel_another_users_booking_forbidden(
@@ -622,22 +656,26 @@ def test_cancel_booking_twice(
 
     assert first_response.status_code == 200
 
+    db_booking = Booking.objects.get(id=booking.id)
+    assert db_booking.status == Booking.Status.CANCELLED
+
+    db_event = Event.objects.get(id=event.id)
+    assert db_event.available_seats == 100
+
     # Second cancellation
     second_response = authenticated_client.patch(
         cancel_booking_url,
     )
 
-    # Check API responses
     assert second_response.status_code == 400
 
-    # Check booking database state
+    # Check database after second cancellation
     db_booking = Booking.objects.get(id=booking.id)
-
     assert db_booking.status == Booking.Status.CANCELLED
 
-    # Check seats were restored only once
     db_event = Event.objects.get(id=event.id)
 
+    # Seats must not be restored a second time
     assert db_event.available_seats == 100
     assert db_event.total_seats == 100
 
